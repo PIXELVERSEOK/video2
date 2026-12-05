@@ -10,9 +10,11 @@
 
 ## Video generado
 
-**`10_trucos_windows.mp4`** — 8:44 · 1920×1080 · 30 fps · H.264 High · audio AAC · -14 LUFS (versión de máxima calidad, ~223 MB, disponible en el workspace).
+**`10_trucos_windows_narracion.mp4`** — versión final narrada (voz masculina profesional) · 9:04 · 1920×1080 · 30 fps · H.264 High · audio AAC · -14 LUFS. Imágenes estáticas (sin movimiento), subtítulos con **palabras clave resaltadas** en color acento, banners de cada truco, música con sidechain duck (se baja bajo la voz).
 
-**`10_trucos_windows_github.mp4`** — copia para descargar directamente desde GitHub (~93 MB). GitHub limita los archivos de repositorio a 100 MB, por lo que esta copia fue re-codificada en 2 pases a 1380 kb/s (1080p, 30 fps) — buena calidad y tamaño acorde. El original de máxima calidad queda en el workspace.
+**`10_trucos_windows.mp4`** — 8:44 · 1920×1080 · 30 fps · H.264 High · audio AAC · -14 LUFS (versión de máxima calidad sin voz, ~223 MB, disponible en el workspace).
+
+**`10_trucos_windows_github.mp4`** / **`10_trucos_windows_narracion_github.mp4`** — copias para descargar directamente desde GitHub (<100 MB). GitHub limita los archivos de repositorio a 100 MB, por lo que estas copias se re-codifican en 2 pases (1080p, 30 fps) — buena calidad y tamaño acorde. Los originales de máxima calidad quedan en el workspace.
 
 Método de edición (pipeline reproducible en `.build/`):
 
@@ -31,3 +33,6 @@ Método de edición (pipeline reproducible en `.build/`):
 - `make_ass.py` — convierte `subtitulos_v4.srt` a ASS estilizado (con offset por segmento).
 - `make_music.py` — genera la musica de fondo (`music.wav`).
 - `build_video.py` — arma y ejecuta la linea de ffmpeg (`-filter_complex`).
+- `make_narration.py` — divide el guion en 12 segmentos de narracion (TTS).
+- `make_ass_narration.py` — subtitulos sincronizados con la narracion y palabras clave resaltadas.
+- `build_video_narration.py` — video final: imagenes estáticas, voz narradora, musica con sidechain duck, banners y subtitulos resaltados.
