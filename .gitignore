@@ -1,0 +1,15 @@
+# Render pipeline artifacts
+.build/
+
+# Toolchain (ffmpeg binary symlink)
+.tools/
+
+# Generated video output
+*.mp4
+
+# OS / editor
+.DS_Store
+__pycache__/
+
+# ffmpeg 2-pass logs
+ffmpeg2pass-*.log*
